@@ -1,17 +1,177 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>nova café</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="ring"><img src="logo.png" alt="nova café"></div><h1 id="name"></h1><p id="desc"></p></header>
-<nav><input id="search" type="search" placeholder="دنبال چی می‌گردی؟"><div class="tabs" id="tabs"></div></nav>
-<main id="menu"></main><footer id="foot"></footer><dialog id="sheet"></dialog>
-<script src="data.js"></script><script src="app.js"></script><script>
-let d=window.MENU;if(location.search.includes('preview'))d=load();
-const c=d.cafe;$('name').textContent=c.name;$('desc').textContent=c.desc;
-$('foot').innerHTML=[c.address,c.phone,c.hours].filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
-const cats=d.cats.filter(x=>x.on);
-$('tabs').innerHTML=cats.map(x=>`<a href="#c${x.id}">${<i>${x.icon||'✦'}</i>${esc(x.name)}</a>`).join('');
-$('menu').innerHTML=cats.map(k=>`<section id="c${k.id}"><h2>${esc(k.name)}<small>${k.en||''}</small></h2><div class="grid">${d.items.filter(i=>i.cat==k.id&&i.on).sort((a,b)=>b.star-a.star).map(i=>`<article class="card${i.has?'':' off'}">${i.img?`<img src="${i.img}" alt="">`:''}<div><h3>${esc(i.name)}${i.star?' <span class="star">ویژه</span>':''}</h3><p>${esc(i.desc)}</p><b>${Number(i.price).toLocaleString('fa-IR')} <u>هزار تومان</u></b>${i.has?'':' <em>ناموجود</em>'}</div></article>`).join('')}</div></section>`).join('')||'<p class="empty">منو به‌زودی تکمیل می‌شود.</p>';
-const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
-document.querySelectorAll('.card').forEach((x,n)=>{x.style.transitionDelay=(n%4)*80+'ms';io.observe(x)});
-$('search').oninput=e=>{const t=e.target.value.trim().toLowerCase();document.querySelectorAll('section').forEach(s=>{let n=0;s.querySelectorAll('.card').forEach(x=>{x.hidden=!x.textContent.toLowerCase().includes(t);n+=!x.hidden});s.hidden=t&&!n})};
-$('menu').onclick=e=>{const a=e.target.closest('.card');if(!a)return;$('sheet').innerHTML=a.innerHTML+'<form method="dialog"><button>بستن</button></form>';$('sheet').showModal()};
-</script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>nova café</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="ring">
+            <img src="logo.png" alt="nova café">
+        </div>
+
+        <h1 id="name"></h1>
+        <p id="desc"></p>
+    </header>
+
+    <nav>
+        <input
+            id="search"
+            type="search"
+            placeholder="دنبال چی می‌گردی؟"
+        >
+
+        <div class="tabs" id="tabs"></div>
+    </nav>
+
+    <main id="menu"></main>
+
+    <footer id="foot"></footer>
+
+    <dialog id="sheet"></dialog>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+
+        let d = window.MENU;
+
+        if (location.search.includes('preview')) {
+            d = load();
+        }
+
+        const c = d.cafe;
+
+        $('name').textContent = c.name;
+        $('desc').textContent = c.desc;
+
+        $('foot').innerHTML = [
+            c.address,
+            c.phone,
+            c.hours
+        ]
+        .filter(Boolean)
+        .map(x => `<p>${esc(x)}</p>`)
+        .join('');
+
+        const cats = d.cats.filter(x => x.on);
+
+        // ساخت دسته بندی های منو
+        $('tabs').innerHTML = cats.map(x =>
+            `<a href="#c${x.id}">
+                <i>${x.icon || '✦'}</i>
+                ${esc(x.name)}
+            </a>`
+        ).join('');
+
+        // نمایش محصولات
+        $('menu').innerHTML = cats.map(k =>
+            `<section id="c${k.id}">
+
+                <h2>
+                    ${esc(k.name)}
+                    <small>${k.en || ''}</small>
+                </h2>
+
+                <div class="grid">
+
+                    ${d.items
+                        .filter(i => i.cat == k.id && i.on)
+                        .sort((a, b) => b.star - a.star)
+                        .map(i =>
+                            `<article class="card${i.has ? '' : ' off'}">
+
+                                ${i.img ? `<img src="${i.img}" alt="">` : ''}
+
+                                <div>
+
+                                    <h3>
+                                        ${esc(i.name)}
+                                        ${i.star ? ' <span class="star">ویژه</span>' : ''}
+                                    </h3>
+
+                                    <p>${esc(i.desc)}</p>
+
+                                    <b>
+                                        ${Number(i.price).toLocaleString('fa-IR')}
+                                        <u>هزار تومان</u>
+                                    </b>
+
+                                    ${i.has ? '' : ' <em>ناموجود</em>'}
+
+                                </div>
+
+                            </article>`
+                        ).join('')}
+
+                </div>
+
+            </section>`
+        ).join('') || '<p class="empty">منو به‌زودی تکمیل می‌شود.</p>';
+
+        // انیمیشن نمایش کارت ها
+        const io = new IntersectionObserver(a =>
+            a.forEach(e =>
+                e.isIntersecting && e.target.classList.add('in')
+            )
+        );
+
+        document.querySelectorAll('.card').forEach((x, n) => {
+            x.style.transitionDelay = (n % 4) * 80 + 'ms';
+            io.observe(x);
+        });
+
+        // جستجوی محصولات
+        $('search').oninput = e => {
+
+            const t = e.target.value.trim().toLowerCase();
+
+            document.querySelectorAll('section').forEach(s => {
+
+                let n = 0;
+
+                s.querySelectorAll('.card').forEach(x => {
+
+                    x.hidden = !x.textContent.toLowerCase().includes(t);
+
+                    n += !x.hidden;
+
+                });
+
+                s.hidden = t && !n;
+
+            });
+
+        };
+
+        // نمایش جزئیات محصول
+        $('menu').onclick = e => {
+
+            const a = e.target.closest('.card');
+
+            if (!a) return;
+
+            $('sheet').innerHTML =
+                a.innerHTML +
+                '<form method="dialog"><button>بستن</button></form>';
+
+            $('sheet').showModal();
+
+        };
+
+    </script>
+
+</body>
+</html>
