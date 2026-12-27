@@ -1,0 +1,9 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>پنل مدیریت</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>پنل مدیریت</h1><p class="box" id="stats"></p>
+<div class="box"><button id="pub">دانلود data.js برای انتشار</button><a href="index.html?preview">پیش‌نمایش منو</a></div>
+<h2>اطلاعات کافه</h2><form id="cafe" class="box"><input name="name" placeholder="نام کافه"><input name="desc" placeholder="توضیحات"><input name="phone" placeholder="تلفن"><input name="address" placeholder="آدرس"><input name="hours" placeholder="ساعت کاری"><button>ذخیره</button></form>
+<h2>دسته‌بندی</h2><form id="cat" class="box"><input type="hidden" name="id"><input name="name" placeholder="نام دسته" required><label><input type="checkbox" name="on" checked> فعال</label><button>ذخیره دسته</button></form><div id="catList"></div>
+<h2>محصول</h2><form id="item" class="box"><input type="hidden" name="id"><input name="name" placeholder="نام محصول" required><select name="cat" required></select><textarea name="desc" placeholder="توضیحات"></textarea><input name="price" type="number" min="0" placeholder="قیمت (هزار تومان)" required><label>تصویر <input type="file" name="file" accept="image/*"></label><label><input type="checkbox" name="on" checked> فعال</label> <label><input type="checkbox" name="has" checked> موجود</label> <label><input type="checkbox" name="star"> ویژه</label><button>ذخیره محصول</button></form><div id="itemList"></div>
+<h2>QR Code</h2><div class="box"><input id="url" type="url" dir="ltr" placeholder="https://آدرس-سایت-شما"><button id="make">ساخت و دانلود QR</button><div id="qr"></div></div>
+</main>
+<script src="data.js"></script><script src="app.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="admin.js"></script></body></html>
