@@ -1,5 +1,6 @@
 window.MENU = {
 
+    // اطلاعات کافه
     cafe: {
         name: "nova café",
         desc: "تجربه‌ای متفاوت از طعم قهوه",
@@ -8,6 +9,7 @@ window.MENU = {
         hours: "6:30Am/21:00pm"
     },
 
+    // دسته‌بندی‌ها
     cats: [
 
         {
@@ -36,9 +38,12 @@ window.MENU = {
 
     ],
 
+    // محصولات
     items: [
 
-        // HOT BAR
+        // =====================
+        // بار گرم | HOT BAR
+        // =====================
 
         {
             id: 11,
@@ -137,7 +142,9 @@ window.MENU = {
         },
 
 
-        // TEA BAR
+        // =====================
+        // دمنوش و چای | TEA BAR
+        // =====================
 
         {
             id: 19,
@@ -200,7 +207,9 @@ window.MENU = {
         },
 
 
-        // COLD BAR
+        // =====================
+        // بار سرد | COLD BAR
+        // =====================
 
         {
             id: 24,
@@ -268,6 +277,54 @@ window.MENU = {
             name: "سیروپ آیس شکلات",
             desc: "",
             price: 250,
+            img: "",
+            on: true,
+            has: true,
+            star: false
+        },
+
+        {
+            id: 30,
+            cat: 3,
+            name: "آیس اسپنیش",
+            desc: "",
+            price: 200,
+            img: "",
+            on: true,
+            has: true,
+            star: false
+        },
+
+        {
+            id: 31,
+            cat: 3,
+            name: "کلد چاکت",
+            desc: "",
+            price: 220,
+            img: "",
+            on: true,
+            has: true,
+            star: false
+        },
+
+        {
+            id: 32,
+            cat: 3,
+            name: "آیس وانیل لاته",
+            desc: "",
+            price: 180,
+            img: "",
+            on: true,
+            has: true,
+            star: false
+        },
+
+        {
+            id: 33,
+            cat: 3,
+            name: "ماکیتو",
+            desc: "",
+            price: 175,
             img: "",
             on: true,
             has: true,
